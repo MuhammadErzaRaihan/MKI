@@ -52,4 +52,13 @@ return [
         ],
     ],
 
+    'tshark' => [
+        'binary' => env('TSHARK_BINARY', 'tshark'),
+        'interface' => env('TSHARK_INTERFACE', '\Device\NPF_Loopback'),
+        'window_seconds' => (int) env('TSHARK_WINDOW_SECONDS', 5),
+        'pps_threshold' => (int) env('TSHARK_PPS_THRESHOLD', 300),
+        'port_scan_threshold' => (int) env('TSHARK_PORT_SCAN_THRESHOLD', 15),
+    ],
+    
+
 ];
