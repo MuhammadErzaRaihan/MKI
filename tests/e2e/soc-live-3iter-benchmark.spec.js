@@ -110,21 +110,8 @@ async function ensureLoginPage(page) {
 }
 
 async function setGatewayIp(page, ip) {
-  // Append unlisted IPs dynamically because #gw-ip is a fixed <select> in the UI.
   await page.evaluate((targetIp) => {
-    const el = document.querySelector('#gw-ip');
-    if (!el) return;
-    if (el.tagName === 'SELECT') {
-      const exists = Array.from(el.options).some((o) => o.value === targetIp);
-      if (!exists) {
-        const opt = document.createElement('option');
-        opt.value = targetIp;
-        opt.textContent = targetIp;
-        el.appendChild(opt);
-      }
-    }
-    el.value = targetIp;
-    el.dispatchEvent(new Event('change', { bubbles: true }));
+    document.body.dataset.simulatedIp = targetIp;
   }, ip);
 }
 

@@ -14,6 +14,12 @@
         </button>
     </div>
 
+    <div
+    id="network-hud-vue"
+    data-endpoint="{{ url('/api/datalogs?source=TSHARK_INGEST') }}"
+    data-pps-threshold="{{ config('services.tshark.pps_threshold', 300) }}"
+    ></div>
+
     <div class="theme-card rounded-2xl overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">

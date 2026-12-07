@@ -15,6 +15,9 @@ import {
   editCredential, 
   deleteCredential 
 } from './modules/credentials.js';
+import { createApp } from 'vue';
+import NetworkHudChart from './components/NetworkHudChart.vue';
+
 
 // Global Scope Bindings
 window.setTheme = setTheme;
@@ -45,3 +48,11 @@ window.addEventListener('DOMContentLoaded', () => {
   updateLiveClockAndWeather();
   setInterval(updateLiveClockAndWeather, 1000);
 });
+
+const networkHudEl = document.getElementById('network-hud-vue');
+if (networkHudEl) {
+    createApp(NetworkHudChart, {
+        endpoint: networkHudEl.dataset.endpoint || '/api/datalogs?source=TSHARK_INGEST',
+        ppsThreshold: Number(networkHudEl.dataset.ppsThreshold || 300),
+    }).mount(networkHudEl);
+}
